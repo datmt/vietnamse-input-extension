@@ -58,15 +58,16 @@ async function handleToggleCommand() {
 async function updateExtensionIcon(mode: 'vietnamese' | 'english') {
   try {
     const iconPath = mode === 'vietnamese' ? {
-      "16": "icon16-vn.png",
-      "48": "icon48-vn.png",
-      "128": "icon128-vn.png"
+      "16": "/icon16-vn.png",
+      "48": "/icon48-vn.png",
+      "128": "/icon128-vn.png"
     } : {
-      "16": "icon16.png",
-      "48": "icon48.png",
-      "128": "icon128.png"
+      "16": "/icon16.png",
+      "48": "/icon48.png",
+      "128": "/icon128.png"
     };
 
+    console.log('Setting icon to:', iconPath);
     await chrome.action.setIcon({ path: iconPath });
 
     // Set badge text to show current mode

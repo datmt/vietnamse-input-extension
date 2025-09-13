@@ -10,19 +10,27 @@ class VietnameseInputHandler {
   }
 
   private async init() {
-    // Get current tab URL
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (tab?.url) {
-      this.currentMode = await StorageManager.getSiteMode(tab.url);
+    console.log('Vietnamese Input Handler: Starting initialization...');
+
+    // Get current page URL directly from document
+    const currentUrl = window.location.href;
+    console.log('Vietnamese Input Handler: Current URL:', currentUrl);
+
+    if (currentUrl) {
+      this.currentMode = await StorageManager.getSiteMode(currentUrl);
+      console.log('Vietnamese Input Handler: Initial mode:', this.currentMode);
     }
 
     // Set up event listeners
     this.setupEventListeners();
+    console.log('Vietnamese Input Handler: Event listeners set up');
 
     // Listen for mode changes from background script
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+      console.log('Vietnamese Input Handler: Received message:', message);
       if (message.action === 'modeChanged') {
         this.currentMode = message.mode;
+        console.log('Vietnamese Input Handler: Mode changed to:', this.currentMode);
         this.showModeNotification();
       }
       sendResponse({ success: true });
@@ -54,10 +62,18 @@ class VietnameseInputHandler {
   }
 
   private handleInput(event: Event) {
-    if (this.currentMode !== 'vietnamese' || this.isProcessing) return;
+    console.log('Vietnamese Input Handler: handleInput called, mode:', this.currentMode);
+    if (this.currentMode !== 'vietnamese' || this.isProcessing) {
+      console.log('Vietnamese Input Handler: Skipping - wrong mode or processing');
+      return;
+    }
 
     const target = event.target as HTMLInputElement | HTMLTextAreaElement;
-    if (!this.isVietnameseInputField(target)) return;
+    console.log('Vietnamese Input Handler: Target element:', target.tagName, target.type);
+    if (!this.isVietnameseInputField(target)) {
+      console.log('Vietnamese Input Handler: Not a Vietnamese input field');
+      return;
+    }
 
     this.isProcessing = true;
 
