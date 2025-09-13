@@ -1,23 +1,35 @@
 {
   "manifest_version": 3,
 
-  "name": "Chrome Extension TypeScript Starter",
-  "description": "Chrome Extension, TypeScript, Visual Studio Code",
-  "version": "1.0",
+  "name": "Vietnamese Telex Input",
+  "description": "Chrome extension for Vietnamese Telex input that works across all websites",
+  "version": "1.0.0",
 
   "options_ui": {
     "page": "options.html"
   },
 
   "action": {
-    "default_icon": "icon.png",
-    "default_popup": "popup.html"
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Vietnamese Telex Input"
+  },
+
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
   },
 
   "content_scripts": [
       {
           "matches": ["<all_urls>"],
-          "js": ["js/vendor.js", "js/content_script.js"]
+          "js": ["js/vendor.js", "js/content_script.js"],
+          "run_at": "document_end"
       }
   ],
 
@@ -26,10 +38,23 @@
   },
 
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting",
+    "commands"
   ],
 
   "host_permissions": [
     "<all_urls>"
-  ]
+  ],
+
+  "commands": {
+    "toggle-vietnamese": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+V",
+        "mac": "Command+Shift+V"
+      },
+      "description": "Toggle Vietnamese/English input mode"
+    }
+  }
 }
