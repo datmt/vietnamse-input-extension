@@ -104,6 +104,18 @@ const Popup = () => {
     if (tab?.url) {
       const newMode = await StorageManager.toggleMode(tab.url);
       setCurrentMode(newMode);
+
+      // Notify content script about mode change
+      if (tab.id) {
+        chrome.tabs.sendMessage(tab.id, {
+          action: 'modeChanged',
+          mode: newMode
+        }, (response) => {
+          if (chrome.runtime.lastError) {
+            console.log('Could not send message to content script from popup:', chrome.runtime.lastError.message);
+          }
+        });
+      }
     }
   };
 

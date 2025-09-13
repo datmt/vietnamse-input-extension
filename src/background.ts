@@ -43,9 +43,14 @@ async function handleToggleCommand() {
 
       // Notify content script about mode change
       if (tab.id) {
+        console.log('Sending mode change message to tab:', tab.id, 'mode:', newMode);
         chrome.tabs.sendMessage(tab.id, {
           action: 'modeChanged',
           mode: newMode
+        }, (response) => {
+          if (chrome.runtime.lastError) {
+            console.log('Could not send message to content script:', chrome.runtime.lastError.message);
+          }
         });
       }
     }
